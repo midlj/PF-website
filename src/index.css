@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─── */
+:root {
+  --bg:      #030309;
+  --bg-2:    #07070F;
+  --bg-3:    #0D0D1A;
+  --cyan:    #00F5FF;
+  --lime:    #BFFF00;
+  --text:    #E2E8F5;
+  --muted:   #8892AA;
+  --faint:   #4A5068;
+  --glow-c:  0 0 24px rgba(0,245,255,0.35), 0 0 60px rgba(0,245,255,0.1);
+  --glow-l:  0 0 24px rgba(191,255,0,0.35), 0 0 60px rgba(191,255,0,0.1);
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  cursor: none;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 768px) { body { cursor: auto; } }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+
+/* ─── Selection ─── */
+::selection { background: rgba(0,245,255,0.18); color: var(--cyan); }
+
+/* ─── Noise Grain overlay ─── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ─── Grid BG ─── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0,245,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ─── Glass ─── */
+.glass {
+  background: rgba(10, 10, 20, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.055);
+}
+
+.glass-card {
+  background: rgba(7, 7, 15, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0,245,255,0.07);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.glass-card:hover {
+  border-color: rgba(0,245,255,0.22);
+  box-shadow: 0 0 40px rgba(0,245,255,0.04), 0 12px 40px rgba(0,0,0,0.5);
+}
+
+/* ─── Neon text ─── */
+.neon-c {
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(0,245,255,0.55), 0 0 40px rgba(0,245,255,0.18);
+}
+.neon-l {
+  color: var(--lime);
+  text-shadow: 0 0 12px rgba(191,255,0,0.55), 0 0 40px rgba(191,255,0,0.18);
+}
+
+/* ─── Section Label ─── */
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+/* ─── Section Title ─── */
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+/* ─── Hover underline ─── */
+.h-line {
+  position: relative;
+}
+.h-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--cyan);
+  transition: width 0.3s ease;
+}
+.h-line:hover::after { width: 100%; }
+
+/* ─── Buttons ─── */
+.btn-c {
+  position: relative;
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  overflow: hidden;
+  transition: color 0.35s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-c::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  transform: translateX(-101%);
+  transition: transform 0.35s cubic-bezier(0.77,0,0.175,1);
+  z-index: 0;
+}
+.btn-c span { position: relative; z-index: 1; }
+.btn-c:hover { color: var(--bg); }
+.btn-c:hover::before { transform: translateX(0); }
+
+.btn-l {
+  display: inline-block;
+  background: rgba(191,255,0,0.07);
+  border: 1px solid rgba(191,255,0,0.28);
+  color: var(--lime);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  transition: all 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-l:hover {
+  background: rgba(191,255,0,0.14);
+  border-color: var(--lime);
+  box-shadow: var(--glow-l);
+}
+
+/* ─── Gradient border trick ─── */
+.grad-border {
+  position: relative;
+  border-radius: inherit;
+}
+.grad-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--cyan), var(--lime));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
